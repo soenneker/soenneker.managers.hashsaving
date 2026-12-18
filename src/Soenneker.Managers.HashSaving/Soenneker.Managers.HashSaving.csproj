@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Git.Util" Version="11.0.4019" PrivateAssets="analyzers;build" />
+        <PackageReference Include="Soenneker.Git.Util" Version="11.0.4020" PrivateAssets="analyzers;build" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
