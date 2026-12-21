@@ -1,4 +1,5 @@
 using Soenneker.Managers.HashSaving.Abstract;
+using System;
 using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
@@ -101,9 +102,9 @@ public sealed class HashSavingManager : IHashSavingManager
     {
         string root = Path.GetFullPath(gitDirectory);
         string candidate = Path.GetFullPath(path, root);
-        string rootPrefix = Path.TrimEndingDirectorySeparator(root) + Path.DirectorySeparatorChar;
-
-        if (!candidate.StartsWith(rootPrefix, System.StringComparison.OrdinalIgnoreCase))
+        ReadOnlySpan<char> prefix = Path.TrimEndingDirectorySeparator(root.AsSpan());
+        if (candidate.Length <= prefix.Length || candidate[prefix.Length] != Path.DirectorySeparatorChar ||
+            !candidate.AsSpan().StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
             throw new System.InvalidOperationException($"{description} must be located within the Git directory.");
 
         return candidate;
